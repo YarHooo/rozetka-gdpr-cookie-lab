@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDPR Cookie Popup Lab — Rozetka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">GDPR Lab</div>
+    <button id="openSettingsBtn" class="link-btn">Cookie settings</button>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <p class="label">Лабораторна робота</p>
+      <h1>Cookie popup для сайту Rozetka</h1>
+      <p>
+        Демонстраційний проєкт показує UX cookie-попапа відповідно до GDPR:
+        користувач може прийняти всі cookies, відхилити необов’язкові або самостійно налаштувати категорії.
+      </p>
+      <div class="cards">
+        <article>
+          <h2>Необхідні</h2>
+          <p>Працюють завжди для безпеки, сесії та базової роботи сайту.</p>
+        </article>
+        <article>
+          <h2>Аналітика</h2>
+          <p>Вмикається тільки після згоди користувача.</p>
+        </article>
+        <article>
+          <h2>Маркетинг</h2>
+          <p>Використовується лише після окремої згоди.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="cookieOverlay" class="cookie-overlay hidden"></div>
+
+  <section id="cookiePopup" class="cookie-popup hidden" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
+    <div class="cookie-content">
+      <h2 id="cookieTitle">Налаштування cookies</h2>
+      <p>
+        Rozetka як інтернет-магазин може використовувати cookies для роботи онлайн-платформи,
+        безпеки, персоналізації пропозицій, аналітики та маркетингу. Необхідні cookies активні завжди.
+        Інші категорії будуть увімкнені тільки після вашої згоди.
+      </p>
+
+      <div id="settingsPanel" class="settings-panel hidden">
+        <div class="cookie-option disabled">
+          <div>
+            <h3>Необхідні cookies</h3>
+            <p>Потрібні для роботи сайту, безпеки, кошика, авторизації та оформлення замовлення.</p>
+          </div>
+          <label class="switch" aria-label="Необхідні cookies увімкнено">
+            <input type="checkbox" checked disabled />
+            <span></span>
+          </label>
+        </div>
+
+        <div class="cookie-option">
+          <div>
+            <h3>Аналітичні cookies</h3>
+            <p>Допомагають оцінювати кількість відвідувань, частоту запитів і взаємодію із сайтом.</p>
+          </div>
+          <label class="switch" aria-label="Аналітичні cookies">
+            <input id="analyticsCookies" type="checkbox" />
+            <span></span>
+          </label>
+        </div>
+
+        <div class="cookie-option">
+          <div>
+            <h3>Маркетингові cookies</h3>
+            <p>Можуть використовуватись для персоналізованих пропозицій, реклами та ретаргетингу.</p>
+          </div>
+          <label class="switch" aria-label="Маркетингові cookies">
+            <input id="marketingCookies" type="checkbox" />
+            <span></span>
+          </label>
+        </div>
+
+        <div class="cookie-option">
+          <div>
+            <h3>Персоналізаційні cookies</h3>
+            <p>Дозволяють зберігати інтереси користувача, мову, рекомендації та інші налаштування.</p>
+          </div>
+          <label class="switch" aria-label="Персоналізаційні cookies">
+            <input id="personalizationCookies" type="checkbox" />
+            <span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cookie-actions">
+        <button id="rejectAllBtn" class="outline-btn">Відхилити всі</button>
+        <button id="customizeBtn" class="outline-btn">Налаштувати</button>
+        <button id="saveChoiceBtn" class="primary-btn hidden">Зберегти вибір</button>
+        <button id="acceptAllBtn" class="primary-btn">Прийняти всі</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
